@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>မင်္ဂလာဖိတ်စာမွန် | မောင်ကိုကိုဦး &amp; မမာမာခင်</title>
+
+    <!-- Google Fonts: Myanmar & Luxury English Serifs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================================
+           1. THEME DESIGN TOKENS (Default: Royal Plum & Gold)
+           ========================================================= */
+        :root {
+            --bg-dark: #1f0c18;
+            --bg-dark-elevated: #2b1122;
+            --bg-ivory: #faf5f0;
+            --bg-blush: #f9ecef;
+            --gold: #d4af37;
+            --gold-bright: #e5c37e;
+            --text-plum: #2b1122;
+            --text-muted: #6e5262;
+            --envelope-body: #f4dce2;
+            --envelope-flap: #edd0d8;
+            --envelope-shadow: #dfb8c3;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Padauk', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-plum);
+            overflow-x: hidden;
+            margin: 0;
+        }
+        .font-mm-serif { font-family: 'Noto Serif Myanmar', serif; }
+        .font-en-display { font-family: 'Playfair Display', serif; }
+        .font-en-serif { font-family: 'Cormorant Garamond', serif; }
+
+        /* Theme Helper Classes */
+        .bg-theme-dark { background-color: var(--bg-dark); }
+        .bg-theme-dark-card { background-color: var(--bg-dark-elevated); }
+        .bg-theme-ivory { background-color: var(--bg-ivory); }
+        .bg-theme-blush { background-color: var(--bg-blush); }
+        .text-theme-gold { color: var(--gold); }
+        .text-theme-gold-bright { color: var(--gold-bright); }
+        .text-theme-plum { color: var(--text-plum); }
+        .border-theme-gold { border-color: var(--gold); }
+
+        /* =========================================================
+           2. INTERACTIVE BLUSH PINK 3D ENVELOPE COVER
+           ========================================================= */
+        #envelope-overlay {
+            background: radial-gradient(circle at 50% 42%, rgba(229, 195, 126, 0.14) 0%, var(--bg-dark) 62%, #0e050b 100%);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #envelope-overlay.fade-out {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        .envelope-scene {
+            perspective: 1200px;
+        }
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 205px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 390px;
+                height: 260px;
+            }
+        }
+
+        /* Back of Blush Envelope */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #f8e6eb, var(--envelope-body));
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 38px rgba(212, 175, 55, 0.18);
+        }
+
+        /* Inner Ivory Mini Card */
+        .envelope-card {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 12px;
+            height: 180px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #fffdf9 0%, #faf3e6 100%);
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 10px 28px rgba(43, 17, 34, 0.22);
+            z-index: 10;
+            transform: translateY(0);
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, box-shadow 0.8s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            text-align: center;
+        }
+        @media (min-width: 640px) {
+            .envelope-card {
+                height: 225px;
+            }
+        }
+        .envelope-wrapper.open .envelope-card {
+            transform: translateY(-125px);
+            z-index: 25;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Front Left/Right/Bottom Folds (Blush Pink) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            border-radius: 14px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #fae8ed 0%, var(--envelope-body) 100%);
+            clip-path: polygon(0 0, 50% 54%, 0 100%);
+            border-left: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        .envelope-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #fae8ed 0%, var(--envelope-body) 100%);
+            clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+            border-right: 1px solid rgba(212, 175, 55, 0.45);
+        }
+        .envelope-bottom-fold {
+            position: absolute;
+            inset: 0;
+            z-index: 21;
+            background: linear-gradient(180deg, #f1d4dc 0%, #e7c2cc 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 14px 14px;
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.55);
+            pointer-events: none;
+        }
+
+        /* Top Triangular Flap (3D RotateX) */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 58%;
+            z-index: 30;
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.35s;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+        .envelope-flap-face {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #f9e8ed 0%, var(--envelope-flap) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top: 1.5px solid rgba(212, 175, 55, 0.65);
+            filter: drop-shadow(0 8px 14px rgba(43, 17, 34, 0.22));
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Tactile Gold Wax Seal with K&M + Heart */
+        @keyframes sealPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65), 0 10px 24px rgba(43, 17, 34, 0.4);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.07);
+                box-shadow: 0 0 0 15px rgba(212, 175, 55, 0), 0 12px 28px rgba(43, 17, 34, 0.45);
+            }
+        }
+        .wax-seal-btn {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            z-index: 40;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 28%, #f8e29b 0%, #d4af37 48%, #9c771c 100%);
+            border: 2.5px solid #fdf0c4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: sealPulse 2.1s ease-in-out infinite;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .wax-seal-btn:hover {
+            filter: brightness(1.08);
+        }
+        .envelope-wrapper.open .wax-seal-btn {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+            pointer-events: none;
+            animation: none;
+        }
+
+        /* Seal Burst Particles */
+        @keyframes sealBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+            }
+        }
+        .burst-particle {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            z-index: 45;
+            pointer-events: none;
+            animation: sealBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* =========================================================
+           3. HERO MOTION & DELICATE BUTTERFLY
+           ========================================================= */
+        @keyframes kenBurnsSlow {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.08) translate(-1%, -1%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-ken-burns {
+            animation: kenBurnsSlow 20s ease-in-out infinite;
+        }
+
+        @keyframes butterflyFlight {
+            0% { transform: translate(0, 0) rotate(-8deg) scale(1); }
+            25% { transform: translate(35px, -22px) rotate(6deg) scale(1.05); }
+            50% { transform: translate(70px, 8px) rotate(-5deg) scale(0.96); }
+            75% { transform: translate(28px, 24px) rotate(10deg) scale(1.04); }
+            100% { transform: translate(0, 0) rotate(-8deg) scale(1); }
+        }
+        @keyframes wingFlap {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.55); }
+        }
+        .floating-butterfly {
+            animation: butterflyFlight 11s ease-in-out infinite;
+        }
+        .butterfly-wings {
+            animation: wingFlap 0.45s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* =========================================================
+           4. 3D CURVED COVERFLOW CAROUSEL (8 CARDS)
+           ========================================================= */
+        .coverflow-stage {
+            perspective: 1250px;
+            position: relative;
+            height: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+        .coverflow-stage:active {
+            cursor: grabbing;
+        }
+        @media (min-width: 768px) {
+            .coverflow-stage {
+                height: 500px;
+            }
+        }
+        .coverflow-card {
+            position: absolute;
+            width: 240px;
+            height: 355px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1.5px solid rgba(229, 195, 126, 0.45);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, filter 0.6s ease;
+            cursor: pointer;
+            user-select: none;
+            background-color: #140810;
+        }
+        @media (min-width: 768px) {
+            .coverflow-card {
+                width: 285px;
+                height: 420px;
+            }
+        }
+
+        /* =========================================================
+           5. MAP PIN GLOW, MUSIC PULSE & CUSTOMIZER DRAWER
+           ========================================================= */
+        @keyframes pinGlow {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.6); opacity: 0; }
+        }
+        .map-pin-pulse {
+            animation: pinGlow 2.2s ease-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+            50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+        }
+        .music-playing {
+            animation: musicPulse 2.2s infinite;
+        }
+
+        #customizer-drawer {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #customizer-drawer.closed {
+            transform: translateX(-105%);
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[var(--gold)] selection:text-white">
+
+    <!-- =========================================================
+         SECTION 1: INTERACTIVE BLUSH PINK 3D ENVELOPE COVER
+         ========================================================= -->
+    <div id="envelope-overlay" class="fixed inset-0 z-[70] flex flex-col items-center justify-center px-5 py-8 text-center text-white overflow-y-auto">
+        <!-- Top Heading -->
+        <div class="mb-5 sm:mb-7 relative z-10">
+            <p class="text-xs sm:text-sm text-theme-gold-bright/90 tracking-wide mb-1.5" data-i18n="env_eyebrow">ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ</p>
+            <h1 class="font-mm-serif text-2xl sm:text-4xl font-bold text-white drop-shadow">
+                <span id="env-top-groom">မောင်ကိုကိုဦး</span>
+                <span class="font-en-serif italic text-theme-gold-bright mx-1.5">&amp;</span>
+                <span id="env-top-bride">မမာမာခင်</span>
+            </h1>
+            <div id="env-guest-wrap" class="hidden mt-3.5 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 border border-theme-gold/50 backdrop-blur-md text-xs sm:text-sm text-white/95">
+                <strong id="env-guest-name" class="font-semibold text-theme-gold-bright"></strong>
+            </div>
+        </div>
+
+        <!-- 3D Blush Pink Envelope -->
+        <div class="envelope-scene my-5 sm:my-7 relative z-10">
+            <div id="envelope-wrapper" class="envelope-wrapper">
+                <div class="envelope-back"></div>
+
+                <!-- Mini Ivory Card Sliding Out -->
+                <div class="envelope-card">
+                    <div class="w-full h-full border border-[var(--gold)]/55 rounded-lg p-3 flex flex-col items-center justify-center">
+                        <p class="text-[11px] sm:text-xs font-bold text-[#9c771c] tracking-wider" data-i18n="env_card_title">မင်္ဂလာဖိတ်စာမွန်</p>
+                        <div class="w-10 h-[1px] bg-[#d4af37] my-1.5"></div>
+                        <p class="font-mm-serif text-sm sm:text-base font-bold text-[#2b1122] leading-snug">
+                            <span id="env-card-groom">မောင်ကိုကိုဦး</span>
+                            <span class="font-en-serif italic text-[#b58d24] mx-1">&amp;</span>
+                            <span id="env-card-bride">မမာမာခင်</span>
+                        </p>
+                        <p class="font-en-serif text-xs text-[#6e5262] tracking-widest mt-2">27 · 12 · 2026</p>
+                    </div>
+                </div>
+
+                <!-- Front Blush Folds -->
+                <div class="envelope-front"></div>
+                <div class="envelope-bottom-fold"></div>
+
+                <!-- Top Triangular Flap -->
+                <div class="envelope-flap">
+                    <div class="envelope-flap-face"></div>
+                </div>
+
+                <!-- Tactile Gold Wax Seal (K&M + Heart) -->
+                <button id="wax-seal-btn" type="button" aria-label="Tap seal to open invitation" class="wax-seal-btn">
+                    <span class="font-en-display text-sm sm:text-base font-bold text-[#3a2206] leading-none tracking-wider">K&amp;M</span>
+                    <svg class="w-3.5 h-3.5 text-[#7a162d] mt-0.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Prompt Text -->
+        <p class="mt-4 relative z-10 text-xs sm:text-sm text-theme-gold-bright/95 animate-pulse tracking-wide">
+            ဖိတ်စာဖွင့်ရန် နှိပ်ပါ / Tap seal to open
+        </p>
+    </div>
+
+    <!-- =========================================================
+         GLOBAL DRIFTING PETALS & GOLD DUST CANVAS
+         ========================================================= -->
+    <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- =========================================================
+         SECTION 2: STICKY NAVIGATION & FULL-SCREEN MOTION HERO
+         ========================================================= -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#1f0c18]/55 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Left: K&M Monogram -->
+            <a href="#hero" class="flex items-center gap-2 shrink-0 group">
+                <span class="font-en-display italic text-xl sm:text-2xl font-bold tracking-wider text-theme-gold-bright">K&amp;M</span>
+                <svg class="w-5 h-5 text-pink-300/90 group-hover:scale-110 transition" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 15 C11 6, 3 8, 5 15 C6 19, 11 20, 15 17 C11 20, 7 25, 11 27 C14 28, 16 24, 16 20 C16 24, 18 28, 21 27 C25 25, 21 20, 17 17 C21 20, 26 19, 27 15 C29 8, 21 6, 16 15 Z"/>
+                </svg>
+            </a>
+
+            <!-- Center: Smooth-Scroll Nav Links -->
+            <nav class="hidden md:flex items-center gap-6 text-xs lg:text-sm text-white/90 font-medium">
+                <a href="#couple" class="hover:text-theme-gold-bright transition" data-i18n="nav_couple">သတို့သား၊ သတို့သမီး</a>
+                <a href="#attire" class="hover:text-theme-gold-bright transition" data-i18n="nav_attire">ဝတ်စုံများ</a>
+                <a href="#gallery" class="hover:text-theme-gold-bright transition" data-i18n="nav_gallery">ဓာတ်ပုံ</a>
+                <a href="#ceremony" class="hover:text-theme-gold-bright transition" data-i18n="nav_ceremony">အခမ်းအနား</a>
+                <a href="#rsvp" class="hover:text-theme-gold-bright transition" data-i18n="nav_rsvp">တက်ရောက်မည်</a>
+            </nav>
+
+            <!-- Right: Bilingual Pill Toggle (မြန်မာ | EN) -->
+            <div class="flex items-center rounded-full border border-theme-gold/65 bg-black/40 p-0.5 shrink-0">
+                <button id="lang-my" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition bg-[var(--gold)] text-[#1f0c18]">
+                    မြန်မာ
+                </button>
+                <button id="lang-en" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition text-white/80 hover:text-white">
+                    EN
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Screen Motion Hero (100vh) -->
+    <section id="hero" class="relative min-h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-theme-dark text-white">
+        <!-- Fallback Romantic Sunset Golden Arch Wedding Photo -->
+        <img
+            id="hero-fallback-img"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
+            alt="Golden Sunset Wedding Arch"
+            class="absolute inset-0 w-full h-full object-cover animate-ken-burns opacity-85"
+            onerror="this.style.display='none';"
+        >
+
+        <!-- Autoplaying Muted Looping Background Video -->
+        <video
+            id="heroVideo"
+            autoplay
+            loop
+            muted
+            playsinline
+            poster="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
+            class="absolute inset-0 w-full h-full object-cover z-[1]"
+        >
+            <source id="heroVideoSource" src="video_1.mp4" type="video/mp4">
+        </video>
+
+        <!-- Subtle Dark Gradient Scrim for Crisp Readability -->
+        <div class="absolute inset-0 z-[2] bg-gradient-to-b from-black/55 via-black/35 to-[var(--bg-dark)]"></div>
+
+        <!-- Delicate Fluttering Butterfly Overlay -->
+        <div class="floating-butterfly absolute top-[22%] left-[12%] sm:left-[22%] z-[4] pointer-events-none opacity-85">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11 text-pink-200 drop-shadow-[0_2px_10px_rgba(244,182,194,0.8)] butterfly-wings" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 15 C11 6, 3 8, 5 15 C6 19, 11 20, 15 17 C11 20, 7 25, 11 27 C14 28, 16 24, 16 20 C16 24, 18 28, 21 27 C25 25, 21 20, 17 17 C21 20, 26 19, 27 15 C29 8, 21 6, 16 15 Z"/>
+            </svg>
+        </div>
+
+        <!-- Center Hero Typography -->
+        <div class="relative z-10 max-w-3xl mx-auto px-6 pt-20 pb-14 text-center">
+            <!-- Personalized Guest Badge (Visible when ?to= is in URL) -->
+            <div id="hero-guest-badge" class="hidden inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/45 border border-theme-gold/60 backdrop-blur-md text-xs sm:text-sm text-theme-gold-bright mb-5 shadow-lg">
+                <span data-i18n="guest_prefix">လေးစားအပ်ပါသော</span>
+                <strong id="hero-guest-name" class="text-white font-bold"></strong>
+            </div>
+
+            <p class="text-xs sm:text-sm md:text-base text-white/95 tracking-wide font-medium drop-shadow" data-i18n="hero_invite">
+                ထိမ်းမြားမင်္ဂလာ ဧည့်ခံပွဲသို့ လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်
+            </p>
+
+            <!-- Ornamental Gold Divider -->
+            <div class="flex items-center justify-center gap-3 my-4">
+                <span class="h-[1px] w-14 sm:w-20 bg-theme-gold-bright/75"></span>
+                <span class="w-2 h-2 rotate-45 bg-theme-gold-bright"></span>
+                <span class="h-[1px] w-14 sm:w-20 bg-theme-gold-bright/75"></span>
+            </div>
+
+            <h2 class="font-mm-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
+                <span id="hero-groom-name">မောင်ကိုကိုဦး</span>
+                <span class="block font-en-serif italic text-3xl sm:text-4xl text-theme-gold-bright my-2">&amp;</span>
+                <span id="hero-bride-name">မမာမာခင်</span>
+            </h2>
+
+            <p class="mt-6 text-xs sm:text-sm md:text-base text-white/95 tracking-wide bg-black/35 inline-block px-5 py-2.5 rounded-full border border-white/15 backdrop-blur-sm" data-i18n="hero_date">
+                ၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၇ ရက် · တနင်္ဂနွေနေ့ · နံနက် ၉:၀၀ နာရီ
+            </p>
+
+            <div class="mt-10">
+                <a href="#couple" class="inline-flex flex-col items-center gap-1.5 text-xs text-theme-gold-bright hover:text-white transition">
+                    <span data-i18n="hero_scroll">ဆက်ကြည့်ရန်</span>
+                    <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: COUPLE STORY & SPLIT-SCREEN EDITORIAL ATTIRE
+         ========================================================= -->
+    <section id="couple" class="bg-theme-ivory pt-16 sm:pt-24 pb-10 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="font-en-serif uppercase tracking-[0.28em] text-xs text-theme-gold font-bold" data-i18n="couple_eyebrow">Bride &amp; Groom</p>
+            <h3 class="font-mm-serif text-2xl sm:text-3xl font-bold text-theme-plum mt-2" data-i18n="couple_title">သတို့သား နှင့် သတို့သမီး</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-9">
+                <!-- Groom Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-theme-gold/35 shadow-sm">
+                    <p class="text-xs text-theme-gold font-bold tracking-wider mb-2" data-i18n="label_groom">သတို့သား</p>
+                    <h4 id="couple-groom-name" class="font-mm-serif text-xl sm:text-2xl font-bold text-theme-plum">မောင်ကိုကိုဦး</h4>
+                    <p class="font-en-serif italic text-sm text-[var(--text-muted)] mt-0.5">B.E (Civil)</p>
+                    <div class="w-10 h-[1px] bg-[var(--gold)]/50 mx-auto my-3.5"></div>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed" data-i18n="groom_parents">
+                        ရန်ကုန်မြို့နေ ဦးအောင်မြင့် + ဒေါ်ခင်မာလာ တို့၏ သား
+                    </p>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-7 border border-theme-gold/35 shadow-sm">
+                    <p class="text-xs text-theme-gold font-bold tracking-wider mb-2" data-i18n="label_bride">သတို့သမီး</p>
+                    <h4 id="couple-bride-name" class="font-mm-serif text-xl sm:text-2xl font-bold text-theme-plum">မမာမာခင်</h4>
+                    <p class="font-en-serif italic text-sm text-[var(--text-muted)] mt-0.5">B.A (English)</p>
+                    <div class="w-10 h-[1px] bg-[var(--gold)]/50 mx-auto my-3.5"></div>
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed" data-i18n="bride_parents">
+                        ရန်ကုန်မြို့နေ ဦးသန်းထွန်း + ဒေါ်စန်းစန်းဝင်း တို့၏ သမီး
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split-Screen Editorial Wedding Attire -->
+    <section id="attire" class="bg-theme-ivory pt-8 pb-16 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10 sm:mb-12">
+                <p class="font-en-serif uppercase tracking-[0.28em] text-xs text-theme-gold font-bold" data-i18n="attire_eyebrow">Wedding Attire</p>
+                <h3 class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-plum mt-2" data-i18n="attire_title">ကျွန်ုပ်တို့၏ မင်္ဂလာဝတ်စုံများ</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Left Card: Traditional Myanmar Attire -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl border border-theme-gold/30 flex flex-col">
+                    <div class="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-[#2b1122]">
+                        <img
+                            id="attire-trad-img"
+                            src="25 Myanmar Traditional Wedding Dress Ideas_____2.jpg"
+                            alt="Traditional Myanmar Wedding Attire"
+                            class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85';"
+                        >
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-[var(--bg-blush)] text-theme-plum text-xs font-bold mb-2.5" data-i18n="attire_trad_tag">မြန်မာ့ရိုးရာ</span>
+                        <h4 class="font-mm-serif text-lg sm:text-xl font-bold text-theme-plum" data-i18n="attire_trad_title">ရွှေရောင်နှင့် ဆင်စွယ်ရောင် ပိုးထည်</h4>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5" data-i18n="attire_trad_desc">မြန်မာ့ရိုးရာ ကျက်သရေအပေါင်းနှင့် ပြည့်စုံသော ရွှေချည်ထိုး မင်္ဂလာဝတ်စုံ</p>
+                    </div>
+                </div>
+
+                <!-- Right Card: Western Attire -->
+                <div class="group bg-white rounded-3xl overflow-hidden shadow-xl border border-theme-gold/30 flex flex-col">
+                    <div class="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden bg-[#2b1122]">
+                        <img
+                            id="attire-west-img"
+                            src="download (5)_2.jpg"
+                            alt="Western Wedding Attire"
+                            class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85';"
+                        >
+                    </div>
+                    <div class="p-6 text-center">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-[var(--bg-blush)] text-theme-plum text-xs font-bold mb-2.5" data-i18n="attire_west_tag">အနောက်တိုင်းဝတ်စုံ</span>
+                        <h4 class="font-mm-serif text-lg sm:text-xl font-bold text-theme-plum" data-i18n="attire_west_title">အဖြူရောင် ဂါဝန်နှင့် အနက်ရောင် Tuxedo</h4>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1.5" data-i18n="attire_west_desc">ခေတ်မီတင့်တယ်သော အဖြူရောင် မင်္ဂလာဂါဝန်နှင့် အနက်ရောင် Tuxedo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: 3D CURVED PHOTO GALLERY (8 CARDS)
+         ========================================================= -->
+    <section id="gallery" class="bg-theme-dark text-white py-20 sm:py-28 px-4 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <p class="text-xs sm:text-sm text-white/75 tracking-wider" data-i18n="gallery_sub">မင်္ဂလာ ဓာတ်ပုံများ</p>
+            <h3 class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-gold-bright mt-2 leading-snug" data-i18n="gallery_title">
+                ရွှေရောင်နှင့် ဆင်စွယ်ရောင် အမှတ်တရများ
+            </h3>
+            <p id="gallery-counter" class="font-en-serif text-base sm:text-lg tracking-[0.28em] text-white/75 mt-3">01 / 08</p>
+
+            <!-- 3D Coverflow Stage -->
+            <div id="coverflow-stage" class="coverflow-stage mt-6"></div>
+
+            <!-- Prev / Next Controls -->
+            <div class="flex items-center justify-center gap-4 mt-4">
+                <button id="cf-prev" type="button" aria-label="Previous photo" class="w-11 h-11 rounded-full border border-theme-gold/65 bg-white/5 text-theme-gold-bright hover:bg-[var(--gold)] hover:text-[#1f0c18] flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <span class="text-xs text-white/60" data-i18n="gallery_hint">အလယ်ပုံကိုနှိပ်၍ အကြီးချဲ့ကြည့်နိုင်သည်</span>
+                <button id="cf-next" type="button" aria-label="Next photo" class="w-11 h-11 rounded-full border border-theme-gold/65 bg-white/5 text-theme-gold-bright hover:bg-[var(--gold)] hover:text-[#1f0c18] flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: CEREMONY DETAILS & STYLIZED MAP CARD
+         ========================================================= -->
+    <section id="ceremony" class="bg-theme-ivory py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <!-- Live Countdown -->
+            <div class="text-center mb-12 sm:mb-16">
+                <p class="text-xs font-bold text-theme-gold tracking-widest" data-i18n="cd_eyebrow">ရက်စွဲ မှတ်သားပါ</p>
+                <h3 class="font-mm-serif text-2xl sm:text-3xl font-bold text-theme-plum mt-1.5" data-i18n="cd_title">
+                    ၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၇ ရက် · တနင်္ဂနွေနေ့
+                </h3>
+
+                <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-lg mx-auto mt-6">
+                    <div class="bg-white rounded-2xl py-4 px-2 border border-theme-gold/45 shadow-sm">
+                        <div id="cd-days" class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-plum">၀၀</div>
+                        <div class="text-xs text-theme-gold font-bold mt-1" data-i18n="cd_days">ရက်</div>
+                    </div>
+                    <div class="bg-white rounded-2xl py-4 px-2 border border-theme-gold/45 shadow-sm">
+                        <div id="cd-hours" class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-plum">၀၀</div>
+                        <div class="text-xs text-theme-gold font-bold mt-1" data-i18n="cd_hours">နာရီ</div>
+                    </div>
+                    <div class="bg-white rounded-2xl py-4 px-2 border border-theme-gold/45 shadow-sm">
+                        <div id="cd-minutes" class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-plum">၀၀</div>
+                        <div class="text-xs text-theme-gold font-bold mt-1" data-i18n="cd_mins">မိနစ်</div>
+                    </div>
+                    <div class="bg-white rounded-2xl py-4 px-2 border border-theme-gold/45 shadow-sm">
+                        <div id="cd-seconds" class="font-mm-serif text-2xl sm:text-4xl font-bold text-theme-plum">၀၀</div>
+                        <div class="text-xs text-theme-gold font-bold mt-1" data-i18n="cd_secs">စက္ကန့်</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Details & Stylized Map Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Left Column: Ceremony Details -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-theme-gold/35 shadow-lg flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <!-- Time -->
+                        <div class="flex items-start gap-4">
+                            <span class="font-en-display text-lg sm:text-xl font-bold text-theme-gold shrink-0 pt-0.5">9:00 AM</span>
+                            <div>
+                                <h4 class="font-mm-serif text-base sm:text-lg font-bold text-theme-plum" data-i18n="ceremony_reception">မင်္ဂလာ ဧည့်ခံပွဲ</h4>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5" data-i18n="ceremony_time_range">နံနက် ၉:၀၀ နာရီ မှ ၁၁:၃၀ နာရီ အထိ</p>
+                            </div>
+                        </div>
+
+                        <!-- Venue -->
+                        <div class="flex items-start gap-4 pt-4 border-t border-theme-gold/20">
+                            <span class="text-xs font-bold text-theme-gold uppercase tracking-wider shrink-0 pt-1" data-i18n="label_venue">နေရာ</span>
+                            <div>
+                                <h4 class="font-mm-serif text-base sm:text-lg font-bold text-theme-plum">Lotte Hotel Yangon — Crystal Ballroom</h4>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5" data-i18n="venue_addr">အမှတ် ၈၂၊ ဆင်ဖြူရှင်ရိပ်သာ၊ ပြည်လမ်း၊ လှိုင်မြို့နယ်၊ ရန်ကုန်မြို့</p>
+                            </div>
+                        </div>
+
+                        <!-- Dress Code Dots -->
+                        <div class="flex items-start gap-4 pt-4 border-t border-theme-gold/20">
+                            <span class="text-xs font-bold text-theme-gold shrink-0 pt-1" data-i18n="label_dress">အရောင်</span>
+                            <div>
+                                <h4 class="font-mm-serif text-base font-bold text-theme-plum" data-i18n="dress_title">ဝတ်စားဆင်ယင်မှု</h4>
+                                <p class="text-xs text-[var(--text-muted)] mt-0.5" data-i18n="dress_desc">ရွှေရောင်၊ ဆင်စွယ်ရောင်၊ ပန်းနုရောင် သို့မဟုတ် ခရမ်းရင့်ရောင်</p>
+                                <div class="flex items-center gap-2.5 mt-2.5">
+                                    <span class="w-6 h-6 rounded-full border border-black/15 shadow-xs" style="background:#d4af37;" title="Gold"></span>
+                                    <span class="w-6 h-6 rounded-full border border-black/15 shadow-xs" style="background:#faf5f0;" title="Ivory"></span>
+                                    <span class="w-6 h-6 rounded-full border border-black/15 shadow-xs" style="background:#f4dce2;" title="Blush"></span>
+                                    <span class="w-6 h-6 rounded-full border border-black/15 shadow-xs" style="background:#2b1122;" title="Plum"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Polite Request -->
+                        <div class="flex items-start gap-4 pt-4 border-t border-theme-gold/20">
+                            <span class="text-theme-gold text-lg shrink-0">♡</span>
+                            <div>
+                                <h4 class="font-mm-serif text-base font-bold text-theme-plum" data-i18n="note_title">မေတ္တာရပ်ခံချက်</h4>
+                                <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5 leading-relaxed" data-i18n="note_desc">
+                                    ကြွရောက်ချီးမြှင့်ခြင်းသည်ပင် အကြီးမားဆုံး မင်္ဂလာလက်ဆောင်ဖြစ်ပါသည်။
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="add-calendar-btn" type="button" class="w-full py-3 px-4 rounded-xl border border-theme-gold text-theme-plum font-bold text-xs sm:text-sm hover:bg-[var(--bg-blush)] transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-theme-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span data-i18n="btn_calendar">ပြက္ခဒိန်တွင် မှတ်ထားရန် (.ics)</span>
+                    </button>
+                </div>
+
+                <!-- Right Column: Luxury Deep Plum Stylized Map Card -->
+                <div class="bg-theme-dark text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-theme-gold/45 flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <p class="text-xs text-theme-gold-bright/90 mb-1" data-i18n="map_label">နေရာ</p>
+                        <h4 class="font-mm-serif text-xl sm:text-2xl font-bold text-white">Lotte Hotel Yangon</h4>
+                        <p class="text-xs sm:text-sm text-white/75 mt-1" data-i18n="map_sub">Crystal Ballroom · အင်းလျားကန်ဘေး၊ ရန်ကုန်မြို့</p>
+                    </div>
+
+                    <!-- Decorative Golden Map Roads & Inya Lake SVG -->
+                    <div class="my-6 rounded-2xl bg-black/25 border border-theme-gold/25 p-3 relative overflow-hidden">
+                        <svg class="w-full h-44" viewBox="0 0 400 180" fill="none">
+                            <!-- Stylized Inya Lake -->
+                            <path d="M230 20 C275 5, 345 18, 375 55 C395 85, 365 135, 320 148 C270 162, 225 130, 215 95 C205 60, 200 32, 230 20 Z" fill="rgba(212,175,55,0.12)" stroke="rgba(229,195,126,0.35)" stroke-width="1.2"/>
+                            <text x="278" y="92" fill="rgba(229,195,126,0.55)" font-size="11" font-family="Cormorant Garamond, serif" font-style="italic">Inya Lake</text>
+
+                            <!-- Golden Map Roads -->
+                            <path d="M15 150 Q110 115, 200 118 T385 130" stroke="rgba(229,195,126,0.45)" stroke-width="2" stroke-dasharray="5 5"/>
+                            <path d="M40 25 Q130 75, 190 118 T240 175" stroke="rgba(212,175,55,0.65)" stroke-width="2.5"/>
+                            <path d="M10 88 Q105 92, 185 78" stroke="rgba(229,195,126,0.3)" stroke-width="1.5"/>
+
+                            <!-- Glowing Gold Venue Pin -->
+                            <circle cx="190" cy="118" r="18" fill="rgba(212,175,55,0.35)" class="map-pin-pulse"/>
+                            <circle cx="190" cy="118" r="7" fill="#e5c37e" stroke="#1f0c18" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lotte+Hotel+Yangon" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-xl bg-[var(--gold)] text-[#1f0c18] font-bold text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span data-i18n="btn_maps">မြေပုံတွင် ကြည့်ရန်</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: BLUSH PINK RSVP, LIVE WISHBOOK, GIFT & FOOTER
+         ========================================================= -->
+    <section id="rsvp" class="bg-theme-blush py-16 sm:py-24 px-4 sm:px-6">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-9">
+                <p class="text-xs font-bold text-theme-gold tracking-widest" data-i18n="rsvp_sub">ပြန်ကြားပေးပါ</p>
+                <h3 class="font-mm-serif text-2xl sm:text-3xl font-bold text-theme-plum mt-1.5" data-i18n="rsvp_title">
+                    ကျွန်ုပ်တို့နှင့်အတူ ဆင်နွှဲပေးမလား?
+                </h3>
+            </div>
+
+            <!-- Centered Clean White RSVP Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-xl border border-theme-gold/30">
+                <form id="rsvp-form" class="space-y-5">
+                    <div>
+                        <label for="rsvp-name" class="block text-xs font-bold text-theme-plum mb-1.5 text-center" data-i18n="rsvp_name">အမည်</label>
+                        <input id="rsvp-name" type="text" required placeholder="သင့်အမည်ကို ထည့်သွင်းပါ" class="w-full px-4 py-3 text-sm rounded-xl bg-[var(--bg-ivory)] border border-theme-gold/35 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="တက်ရောက်မည်" checked class="peer sr-only">
+                            <div class="text-center py-3 px-3 rounded-xl border border-theme-gold/40 text-xs sm:text-sm font-semibold text-theme-plum/80 peer-checked:bg-[#1f0c18] peer-checked:text-[#e5c37e] peer-checked:border-[#1f0c18] transition" data-i18n="rsvp_yes">
+                                တက်ရောက်မည်
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="မတက်ရောက်နိုင်ပါ" class="peer sr-only">
+                            <div class="text-center py-3 px-3 rounded-xl border border-theme-gold/40 text-xs sm:text-sm font-semibold text-theme-plum/80 peer-checked:bg-[#1f0c18] peer-checked:text-[#e5c37e] peer-checked:border-[#1f0c18] transition" data-i18n="rsvp_no">
+                                မတက်ရောက်နိုင်ပါ
+                            </div>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-guests" class="block text-xs font-bold text-theme-plum mb-1.5 text-center" data-i18n="rsvp_guests">ဧည့်သည် ဦးရေ</label>
+                        <select id="rsvp-guests" class="w-full px-4 py-3 text-sm rounded-xl bg-[var(--bg-ivory)] border border-theme-gold/35 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]">
+                            <option value="1">၁ ဦး (1)</option>
+                            <option value="2" selected>၂ ဦး (2)</option>
+                            <option value="3">၃ ဦး (3)</option>
+                            <option value="4">၄ ဦး (4)</option>
+                            <option value="5+">၅ ဦး နှင့်အထက် (5+)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-wish" class="block text-xs font-bold text-theme-plum mb-1.5 text-center" data-i18n="rsvp_wish">ဆုတောင်းစကား</label>
+                        <textarea id="rsvp-wish" rows="3" required placeholder="မင်္ဂလာမောင်နှံအတွက် ဆုတောင်းစကားလေး ရေးသားပေးပါ..." class="w-full px-4 py-3 text-sm rounded-xl bg-[var(--bg-ivory)] border border-theme-gold/35 focus:outline-none focus:ring-2 focus:ring-[var(--gold)] resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-[var(--gold)] text-[#1f0c18] font-bold text-sm hover:brightness-105 transition shadow-md" data-i18n="rsvp_submit">
+                        ပေးပို့မည်
+                    </button>
+                </form>
+
+                <!-- Digital Wedding Gift Button -->
+                <div class="mt-6 pt-6 border-t border-theme-gold/20 text-center">
+                    <button id="open-gift-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[var(--bg-blush)] border border-theme-gold/50 text-theme-plum font-bold text-xs sm:text-sm hover:bg-[var(--gold)] hover:text-[#1f0c18] transition">
+                        <span>🎁</span>
+                        <span data-i18n="btn_gift">မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Scrollable Wishbook List -->
+            <div class="mt-8 bg-white/90 rounded-3xl p-6 shadow-lg border border-theme-gold/25">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="font-mm-serif text-base font-bold text-theme-plum" data-i18n="wishbook_title">ဂုဏ်ပြုဆုတောင်းစာများ</h4>
+                    <span id="wish-count" class="text-xs px-3 py-1 rounded-full bg-[var(--bg-blush)] text-theme-plum font-bold">3</span>
+                </div>
+                <div id="wishbook-list" class="space-y-3 max-h-64 overflow-y-auto pr-1 thin-scroll"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Plum Footer -->
+    <footer class="bg-theme-dark text-white text-center py-12 px-4 border-t border-theme-gold/25">
+        <p class="font-en-display italic text-3xl text-theme-gold-bright mb-2">K&amp;M</p>
+        <p class="font-mm-serif text-sm sm:text-base text-white/90">
+            <span id="footer-groom">မောင်ကိုကိုဦး</span> &amp; <span id="footer-bride">မမာမာခင်</span>
+        </p>
+        <p class="font-en-serif text-xs tracking-[0.25em] text-theme-gold-bright/80 mt-2">27 · 12 · 2026</p>
+        <p class="text-xs text-white/60 mt-4" data-i18n="footer_thanks">မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်</p>
+    </footer>
+
+    <!-- =========================================================
+         SECTION 7: FLOATING CUSTOMIZER & MUSIC BUTTONS
+         ========================================================= -->
+    <button id="open-customizer-btn" type="button" class="fixed bottom-5 left-4 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1f0c18]/90 text-theme-gold-bright border border-theme-gold/75 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bold hover:scale-105 transition">
+        <span>🎨</span>
+        <span data-i18n="btn_customize">စိတ်ကြိုက်ပြင်ရန်</span>
+    </button>
+
+    <button id="music-toggle-btn" type="button" aria-label="Toggle Background Music" class="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1f0c18]/90 text-theme-gold-bright border border-theme-gold/75 shadow-2xl backdrop-blur-md text-xs sm:text-sm font-bold hover:scale-105 transition">
+        <span>🎵</span>
+        <span id="music-label" data-i18n="music_play">တီးလုံးဖွင့်ရန်</span>
+    </button>
+
+    <!-- =========================================================
+         LIVE CUSTOMIZER STUDIO DRAWER
+         ========================================================= -->
+    <div id="customizer-backdrop" class="hidden fixed inset-0 z-[55] bg-black/55 backdrop-blur-xs"></div>
+    <aside id="customizer-drawer" class="closed fixed top-0 left-0 bottom-0 z-[60] w-80 max-w-[88vw] bg-white text-slate-800 shadow-2xl flex flex-col">
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <h3 class="font-bold text-sm flex items-center gap-2">
+                <span>🎨</span>
+                <span>Live Customizer Studio</span>
+            </h3>
+            <button id="close-customizer-btn" type="button" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 flex items-center justify-center font-bold">✕</button>
+        </div>
+
+        <div class="p-4 space-y-5 overflow-y-auto flex-1 thin-scroll text-xs">
+            <!-- Replay Blush Pink Envelope -->
+            <button id="replay-envelope-btn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-pink-50 border border-pink-300 text-pink-950 font-bold hover:bg-pink-100 transition flex items-center justify-center gap-2">
+                <span>✉️</span>
+                <span>ဖိတ်စာအိတ် ပြန်ဖွင့်ကြည့်ရန်</span>
+            </button>
+
+            <!-- 5 Color Theme Presets -->
+            <div>
+                <p class="font-bold text-slate-700 mb-2">၁။ အရောင် Theme ရွေးရန်</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button type="button" data-theme="plum" class="theme-btn flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 hover:border-amber-500 text-left">
+                        <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,#1f0c18 50%,#d4af37 50%);"></span>
+                        <span class="font-semibold">Royal Plum &amp; Gold</span>
+                    </button>
+                    <button type="button" data-theme="maroon" class="theme-btn flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 hover:border-amber-500 text-left">
+                        <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,#4a0b16 50%,#d4af37 50%);"></span>
+                        <span class="font-semibold">Classic Maroon &amp; Gold</span>
+                    </button>
+                    <button type="button" data-theme="sage" class="theme-btn flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 hover:border-amber-500 text-left">
+                        <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,#18362a 50%,#d4af37 50%);"></span>
+                        <span class="font-semibold">Sage Green &amp; Ivory</span>
+                    </button>
+                    <button type="button" data-theme="rose" class="theme-btn flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 hover:border-amber-500 text-left">
+                        <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,#4e2230 50%,#e2b49a 50%);"></span>
+                        <span class="font-semibold">Dusty Rose &amp; Champagne</span>
+                    </button>
+                    <button type="button" data-theme="navy" class="theme-btn flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 hover:border-amber-500 text-left">
+                        <span class="w-5 h-5 rounded-full shrink-0" style="background:linear-gradient(135deg,#0d1b2a 50%,#cbd5e1 50%);"></span>
+                        <span class="font-semibold">Midnight Navy &amp; Silver</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Couple Name Inputs -->
+            <div class="space-y-2.5">
+                <p class="font-bold text-slate-700">၂။ သတို့သား / သတို့သမီး အမည်</p>
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-1">သတို့သားအမည်</label>
+                    <input id="edit-groom" type="text" value="မောင်ကိုကိုဦး" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-1">သတို့သမီးအမည်</label>
+                    <input id="edit-bride" type="text" value="မမာမာခင်" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-amber-500">
+                </div>
+            </div>
+
+            <!-- Direct Local File Uploaders -->
+            <div class="space-y-3 pt-2 border-t border-slate-200">
+                <p class="font-bold text-slate-700">၃။ ကိုယ့်စက်ထဲက Video / ပုံများ ထည့်စမ်းရန်</p>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hero Background Video (video_1.mp4)</label>
+                    <input id="upload-hero-video" type="file" accept="video/mp4,video/webm" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">မြန်မာ့ရိုးရာ ဝတ်စုံပုံ</label>
+                    <input id="upload-trad-img" type="file" accept="image/*" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">အနောက်တိုင်း ဝတ်စုံပုံ</label>
+                    <input id="upload-west-img" type="file" accept="image/*" class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">3D Gallery ပုံအသစ်များ ထပ်ထည့်ရန်</label>
+                    <input id="upload-gallery-imgs" type="file" accept="image/*" multiple class="w-full text-[11px] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         FULLSCREEN LIGHTBOX MODAL (FOR 3D GALLERY)
+         ========================================================= -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="close-lightbox-btn" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/30 flex items-center justify-center text-lg font-bold">✕</button>
+        <div class="max-w-lg w-full text-center">
+            <img id="lightbox-img" src="" alt="Wedding Portrait" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl border border-theme-gold/50 object-contain">
+            <p id="lightbox-caption" class="mt-3 text-sm font-semibold text-theme-gold-bright"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         DIGITAL WEDDING GIFT MODAL (KBZPAY & WAVEPAY)
+         ========================================================= -->
+    <div id="gift-modal" class="hidden fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-theme-ivory rounded-3xl p-6 shadow-2xl border border-theme-gold/55 relative text-theme-plum">
+            <button id="close-gift-btn" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center font-bold">✕</button>
+            <div class="text-center mb-5">
+                <p class="font-en-serif uppercase tracking-[0.2em] text-xs text-theme-gold font-bold">Wedding Gift</p>
+                <h4 class="font-mm-serif text-lg font-bold mt-1" data-i18n="gift_modal_title">မင်္ဂလာလက်ဖွဲ့ အကောင့်များ</h4>
+            </div>
+            <div class="space-y-3">
+                <div class="bg-white rounded-2xl p-4 border border-theme-gold/25 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-900 text-white">KBZPay</span>
+                        <span class="text-xs text-slate-600">မောင်ကိုကိုဦး</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="font-mono text-base font-bold tracking-wider">09-791234567</span>
+                        <button type="button" data-copy="09791234567" class="copy-btn px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">ကူးယူရန်</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-theme-gold/25 shadow-xs">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-yellow-400 text-black">WavePay</span>
+                        <span class="text-xs text-slate-600">မမာမာခင်</span>
+                    </div>
+                    <div class="flex items-center justify-between mt-2">
+                        <span class="font-mono text-base font-bold tracking-wider">09-421234567</span>
+                        <button type="button" data-copy="09421234567" class="copy-btn px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition">ကူးယူရန်</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION
+         ========================================================= -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full bg-[#1f0c18]/95 text-theme-gold-bright border border-theme-gold/75 shadow-2xl text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 -translate-y-3">
+        Toast
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC
+         ========================================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* -------------------------------------------------------
+             * 1. UTILITIES (TOAST & BURMESE DIGITS)
+             * ------------------------------------------------------- */
+            const toastBox = document.getElementById('toast-box');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toastBox.textContent = msg;
+                toastBox.classList.remove('opacity-0', '-translate-y-3');
+                toastBox.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBox.classList.remove('opacity-100', 'translate-y-0');
+                    toastBox.classList.add('opacity-0', '-translate-y-3');
+                }, 3000);
+            }
+
+            function toMyanmarDigits(numStr) {
+                const map = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+                return String(numStr).replace(/\d/g, (d) => map[d]);
+            }
+
+            /* -------------------------------------------------------
+             * 2. BILINGUAL TRANSLATION (မြန်မာ | EN)
+             * ------------------------------------------------------- */
+            let currentLang = 'my';
+            const i18n = {
+                my: {
+                    env_eyebrow: 'ထိမ်းမြားမင်္ဂလာ ဖိတ်ကြားလွှာ',
+                    env_card_title: 'မင်္ဂလာဖိတ်စာမွန်',
+                    nav_couple: 'သတို့သား၊ သတို့သမီး',
+                    nav_attire: 'ဝတ်စုံများ',
+                    nav_gallery: 'ဓာတ်ပုံ',
+                    nav_ceremony: 'အခမ်းအနား',
+                    nav_rsvp: 'တက်ရောက်မည်',
+                    guest_prefix: 'လေးစားအပ်ပါသော',
+                    hero_invite: 'ထိမ်းမြားမင်္ဂလာ ဧည့်ခံပွဲသို့ လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်',
+                    hero_date: '၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၇ ရက် · တနင်္ဂနွေနေ့ · နံနက် ၉:၀၀ နာရီ',
+                    hero_scroll: 'ဆက်ကြည့်ရန်',
+                    couple_eyebrow: 'Bride & Groom',
+                    couple_title: 'သတို့သား နှင့် သတို့သမီး',
+                    label_groom: 'သတို့သား',
+                    label_bride: 'သတို့သမီး',
+                    groom_parents: 'ရန်ကုန်မြို့နေ ဦးအောင်မြင့် + ဒေါ်ခင်မာလာ တို့၏ သား',
+                    bride_parents: 'ရန်ကုန်မြို့နေ ဦးသန်းထွန်း + ဒေါ်စန်းစန်းဝင်း တို့၏ သမီး',
+                    attire_eyebrow: 'Wedding Attire',
+                    attire_title: 'ကျွန်ုပ်တို့၏ မင်္ဂလာဝတ်စုံများ',
+                    attire_trad_tag: 'မြန်မာ့ရိုးရာ',
+                    attire_trad_title: 'ရွှေရောင်နှင့် ဆင်စွယ်ရောင် ပိုးထည်',
+                    attire_trad_desc: 'မြန်မာ့ရိုးရာ ကျက်သရေအပေါင်းနှင့် ပြည့်စုံသော ရွှေချည်ထိုး မင်္ဂလာဝတ်စုံ',
+                    attire_west_tag: 'အနောက်တိုင်းဝတ်စုံ',
+                    attire_west_title: 'အဖြူရောင် ဂါဝန်နှင့် အနက်ရောင် Tuxedo',
+                    attire_west_desc: 'ခေတ်မီတင့်တယ်သော အဖြူရောင် မင်္ဂလာဂါဝန်နှင့် အနက်ရောင် Tuxedo',
+                    gallery_sub: 'မင်္ဂလာ ဓာတ်ပုံများ',
+                    gallery_title: 'ရွှေရောင်နှင့် ဆင်စွယ်ရောင် အမှတ်တရများ',
+                    gallery_hint: 'အလယ်ပုံကိုနှိပ်၍ အကြီးချဲ့ကြည့်နိုင်သည်',
+                    cd_eyebrow: 'ရက်စွဲ မှတ်သားပါ',
+                    cd_title: '၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၇ ရက် · တနင်္ဂနွေနေ့',
+                    cd_days: 'ရက်',
+                    cd_hours: 'နာရီ',
+                    cd_mins: 'မိနစ်',
+                    cd_secs: 'စက္ကန့်',
+                    ceremony_reception: 'မင်္ဂလာ ဧည့်ခံပွဲ',
+                    ceremony_time_range: 'နံနက် ၉:၀၀ နာရီ မှ ၁၁:၃၀ နာရီ အထိ',
+                    label_venue: 'နေရာ',
+                    venue_addr: 'အမှတ် ၈၂၊ ဆင်ဖြူရှင်ရိပ်သာ၊ ပြည်လမ်း၊ လှိုင်မြို့နယ်၊ ရန်ကုန်မြို့',
+                    label_dress: 'အရောင်',
+                    dress_title: 'ဝတ်စားဆင်ယင်မှု',
+                    dress_desc: 'ရွှေရောင်၊ ဆင်စွယ်ရောင်၊ ပန်းနုရောင် သို့မဟုတ် ခရမ်းရင့်ရောင်',
+                    note_title: 'မေတ္တာရပ်ခံချက်',
+                    note_desc: 'ကြွရောက်ချီးမြှင့်ခြင်းသည်ပင် အကြီးမားဆုံး မင်္ဂလာလက်ဆောင်ဖြစ်ပါသည်။',
+                    btn_calendar: 'ပြက္ခဒိန်တွင် မှတ်ထားရန် (.ics)',
+                    map_label: 'နေရာ',
+                    map_sub: 'Crystal Ballroom · အင်းလျားကန်ဘေး၊ ရန်ကုန်မြို့',
+                    btn_maps: 'မြေပုံတွင် ကြည့်ရန်',
+                    rsvp_sub: 'ပြန်ကြားပေးပါ',
+                    rsvp_title: 'ကျွန်ုပ်တို့နှင့်အတူ ဆင်နွှဲပေးမလား?',
+                    rsvp_name: 'အမည်',
+                    rsvp_yes: 'တက်ရောက်မည်',
+                    rsvp_no: 'မတက်ရောက်နိုင်ပါ',
+                    rsvp_guests: 'ဧည့်သည် ဦးရေ',
+                    rsvp_wish: 'ဆုတောင်းစကား',
+                    rsvp_submit: 'ပေးပို့မည်',
+                    btn_gift: 'မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်',
+                    wishbook_title: 'ဂုဏ်ပြုဆုတောင်းစာများ',
+                    footer_thanks: 'မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်',
+                    btn_customize: 'စိတ်ကြိုက်ပြင်ရန်',
+                    music_play: 'တီးလုံးဖွင့်ရန်',
+                    music_mute: 'တီးလုံးပိတ်ရန်',
+                    gift_modal_title: 'မင်္ဂလာလက်ဖွဲ့ အကောင့်များ'
+                },
+                en: {
+                    env_eyebrow: 'Wedding Invitation',
+                    env_card_title: 'Wedding Invitation',
+                    nav_couple: 'Couple',
+                    nav_attire: 'Attire',
+                    nav_gallery: 'Gallery',
+                    nav_ceremony: 'Ceremony',
+                    nav_rsvp: 'RSVP',
+                    guest_prefix: 'Dear',
+                    hero_invite: 'You are cordially invited to the Wedding Reception of',
+                    hero_date: 'Sunday, December 27, 2026 · 9:00 AM',
+                    hero_scroll: 'Scroll to explore',
+                    couple_eyebrow: 'Bride & Groom',
+                    couple_title: 'The Happy Couple',
+                    label_groom: 'The Groom',
+                    label_bride: 'The Bride',
+                    groom_parents: 'Son of U Aung Myint & Daw Khin Marlar (Yangon)',
+                    bride_parents: 'Daughter of U Than Htun & Daw San San Win (Yangon)',
+                    attire_eyebrow: 'Wedding Attire',
+                    attire_title: 'Our Wedding Attire',
+                    attire_trad_tag: 'Myanmar Traditional',
+                    attire_trad_title: 'Golden & Ivory Silk',
+                    attire_trad_desc: 'Timeless Myanmar traditional hand-woven silk & gold embroidery',
+                    attire_west_tag: 'Western Attire',
+                    attire_west_title: 'White Gown & Black Tuxedo',
+                    attire_west_desc: 'Classic modern white couture gown paired with tailored black tuxedo',
+                    gallery_sub: 'Wedding Portraits',
+                    gallery_title: 'Golden & Ivory Memories',
+                    gallery_hint: 'Tap center photo to enlarge',
+                    cd_eyebrow: 'Save The Date',
+                    cd_title: 'Sunday, December 27, 2026',
+                    cd_days: 'Days',
+                    cd_hours: 'Hours',
+                    cd_mins: 'Mins',
+                    cd_secs: 'Secs',
+                    ceremony_reception: 'Wedding Reception',
+                    ceremony_time_range: '9:00 AM – 11:30 AM',
+                    label_venue: 'Venue',
+                    venue_addr: 'No. 82, Sin Phyu Shin Avenue, Pyay Road, Hlaing Township, Yangon',
+                    label_dress: 'Colors',
+                    dress_title: 'Dress Code',
+                    dress_desc: 'Gold, Ivory, Soft Blush, or Deep Plum',
+                    note_title: 'A Polite Note',
+                    note_desc: 'Your warm presence at our celebration is the greatest gift of all.',
+                    btn_calendar: 'Add to Calendar (.ics)',
+                    map_label: 'Location',
+                    map_sub: 'Crystal Ballroom · By Inya Lake, Yangon',
+                    btn_maps: 'Open in Google Maps',
+                    rsvp_sub: 'Kindly Reply',
+                    rsvp_title: 'Will You Celebrate With Us?',
+                    rsvp_name: 'Your Name',
+                    rsvp_yes: 'Will Attend',
+                    rsvp_no: 'Unable to Attend',
+                    rsvp_guests: 'Number of Guests',
+                    rsvp_wish: 'Your Wishes',
+                    rsvp_submit: 'Send RSVP',
+                    btn_gift: 'Send Wedding Gift',
+                    wishbook_title: 'Guest Wishbook',
+                    footer_thanks: 'We look forward to celebrating this joyous day with you',
+                    btn_customize: 'Customize',
+                    music_play: 'Play Music',
+                    music_mute: 'Mute Music',
+                    gift_modal_title: 'Digital Gift Accounts'
+                }
+            };
+
+            const langMyBtn = document.getElementById('lang-my');
+            const langEnBtn = document.getElementById('lang-en');
+
+            function setLanguage(lang) {
+                currentLang = lang;
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    if (i18n[lang][key]) el.textContent = i18n[lang][key];
+                });
+                if (lang === 'my') {
+                    langMyBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-[var(--gold)] text-[#1f0c18]';
+                    langEnBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-white/80 hover:text-white';
+                } else {
+                    langEnBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-[var(--gold)] text-[#1f0c18]';
+                    langMyBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-white/80 hover:text-white';
+                }
+                updateMusicLabel();
+                tickCountdown();
+                renderCoverflow();
+            }
+
+            langMyBtn.addEventListener('click', () => setLanguage('my'));
+            langEnBtn.addEventListener('click', () => setLanguage('en'));
+
+            /* -------------------------------------------------------
+             * 3. PERSONALIZED GUEST BADGE (?to= URL Parameter)
+             * ------------------------------------------------------- */
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const guest = params.get('to');
+                if (guest && guest.trim()) {
+                    const clean = guest.trim();
+                    document.getElementById('env-guest-name').textContent = `လေးစားအပ်ပါသော ${clean}`;
+                    document.getElementById('env-guest-wrap').classList.remove('hidden');
+                    document.getElementById('hero-guest-name').textContent = clean;
+                    document.getElementById('hero-guest-badge').classList.remove('hidden');
+                    document.getElementById('rsvp-name').value = clean;
+                }
+            } catch (e) {}
+
+            /* -------------------------------------------------------
+             * 4. WEB AUDIO ROMANTIC PIANO / HARP ARPEGGIO
+             * ------------------------------------------------------- */
+            let audioCtx = null;
+            let isMusicPlaying = false;
+            let musicInterval = null;
+            let chordIdx = 0;
+
+            const chords = [
+                [261.63, 329.63, 392.00, 493.88, 523.25],
+                [220.00, 261.63, 329.63, 392.00, 440.00],
+                [174.61, 220.00, 261.63, 329.63, 349.23],
+                [196.00, 246.94, 293.66, 392.00, 493.88]
+            ];
+
+            function playArpeggio() {
+                if (!audioCtx || !isMusicPlaying) return;
+                const now = audioCtx.currentTime;
+                const notes = chords[chordIdx % chords.length];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.34);
+                    gain.gain.setValueAtTime(0.0001, now + i * 0.34);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.34 + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.34 + 3.0);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.34);
+                    osc.stop(now + i * 0.34 + 3.1);
+                });
+                chordIdx++;
+            }
+
+            const musicBtn = document.getElementById('music-toggle-btn');
+            const musicLabel = document.getElementById('music-label');
+
+            function updateMusicLabel() {
+                musicLabel.textContent = i18n[currentLang][isMusicPlaying ? 'music_mute' : 'music_play'];
+            }
+
+            function startMusic() {
+                if (isMusicPlaying) return;
+                try {
+                    if (!audioCtx) {
+                        const Ctx = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new Ctx();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    isMusicPlaying = true;
+                    playArpeggio();
+                    musicInterval = setInterval(playArpeggio, 3300);
+                    musicBtn.classList.add('music-playing');
+                    updateMusicLabel();
+                } catch (e) {}
+            }
+
+            function stopMusic() {
+                isMusicPlaying = false;
+                clearInterval(musicInterval);
+                musicBtn.classList.remove('music-playing');
+                updateMusicLabel();
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (isMusicPlaying) stopMusic();
+                else startMusic();
+            });
+
+            /* -------------------------------------------------------
+             * 5. 3D BLUSH PINK ENVELOPE OPENING SEQUENCE
+             * ------------------------------------------------------- */
+            const envelopeOverlay = document.getElementById('envelope-overlay');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const waxSealBtn = document.getElementById('wax-seal-btn');
+            let isEnvelopeOpened = false;
+
+            document.body.style.overflow = 'hidden';
+
+            function spawnSealBurst() {
+                const items = ['♥', '✦', '❀', '♥', '✿'];
+                for (let i = 0; i < 16; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'burst-particle text-sm sm:text-base';
+                    el.textContent = items[i % items.length];
+                    el.style.color = i % 2 === 0 ? '#e5c37e' : '#f4dce2';
+                    const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.3;
+                    const dist = 65 + Math.random() * 75;
+                    el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                    el.style.setProperty('--rot', `${(Math.random() - 0.5) * 140}deg`);
+                    envelopeWrapper.appendChild(el);
+                    setTimeout(() => el.remove(), 1000);
+                }
+            }
+
+            waxSealBtn.addEventListener('click', () => {
+                if (isEnvelopeOpened) return;
+                isEnvelopeOpened = true;
+                spawnSealBurst();
+                envelopeWrapper.classList.add('open');
+                startMusic();
+
+                const vid = document.getElementById('heroVideo');
+                if (vid && vid.paused) vid.play().catch(() => {});
+
+                setTimeout(() => {
+                    envelopeOverlay.classList.add('fade-out');
+                    document.body.style.overflow = '';
+                    setTimeout(() => {
+                        envelopeOverlay.classList.add('hidden');
+                    }, 850);
+                }, 1450);
+            });
+
+            /* -------------------------------------------------------
+             * 6. HERO VIDEO FALLBACK
+             * ------------------------------------------------------- */
+            const heroVideo = document.getElementById('heroVideo');
+            const heroVideoSource = document.getElementById('heroVideoSource');
+
+            heroVideoSource.addEventListener('error', () => {
+                heroVideo.style.display = 'none';
+            });
+            heroVideo.addEventListener('error', () => {
+                heroVideo.style.display = 'none';
+            });
+
+            /* -------------------------------------------------------
+             * 7. 3D CURVED PHOTO GALLERY (8 PORTRAIT CARDS)
+             * ------------------------------------------------------- */
+            const galleryItems = [
+                {
+                    src: '25 Myanmar Traditional Wedding Dress Ideas_____2.jpg',
+                    fallback: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85',
+                    catMy: 'မြန်မာ့ရိုးရာ',
+                    catEn: 'Traditional',
+                    titleMy: 'ရွှေရောင် ပိုးထည် စုံတွဲ',
+                    titleEn: 'Golden Silk Couple'
+                },
+                {
+                    src: 'download (5)_2.jpg',
+                    fallback: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+                    catMy: 'အနောက်တိုင်း',
+                    catEn: 'Western',
+                    titleMy: 'အဖြူရောင် ဂါဝန်နှင့် Tuxedo',
+                    titleEn: 'White Gown & Tuxedo'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Pre-Wedding',
+                    catMy: 'Pre-Wedding',
+                    catEn: 'Pre-Wedding',
+                    titleMy: 'နေဝင်ချိန် အမှတ်တရ',
+                    titleEn: 'Sunset Promise'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Memories',
+                    catMy: 'အမှတ်တရ',
+                    catEn: 'Memories',
+                    titleMy: 'လက်တွဲမဖြုတ်စတမ်း',
+                    titleEn: 'Hand in Hand'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Pre-Wedding',
+                    catMy: 'Pre-Wedding',
+                    catEn: 'Pre-Wedding',
+                    titleMy: 'ချစ်ခြင်းမေတ္တာ ခရီးလမ်း',
+                    titleEn: 'Journey of Love'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Wedding+Rings',
+                    catMy: 'အမှတ်တရ',
+                    catEn: 'Memories',
+                    titleMy: 'ထာဝရ ကတိသစ္စာ',
+                    titleEn: 'Eternal Vows'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Western',
+                    catMy: 'အနောက်တိုင်း',
+                    catEn: 'Western',
+                    titleMy: 'ကြည်နူးဖွယ် အပြုံးများ',
+                    titleEn: 'Joyful Smiles'
+                },
+                {
+                    src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85',
+                    fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Celebration',
+                    catMy: 'အမှတ်တရ',
+                    catEn: 'Memories',
+                    titleMy: 'မင်္ဂလာပန်းခင်းလမ်း',
+                    titleEn: 'Floral Celebration'
+                }
+            ];
+
+            let activeSlide = 0;
+            const cfStage = document.getElementById('coverflow-stage');
+            const cfCounter = document.getElementById('gallery-counter');
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            function renderCoverflow() {
+                cfStage.innerHTML = '';
+                const total = galleryItems.length;
+                cfCounter.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+                galleryItems.forEach((item, idx) => {
+                    let offset = idx - activeSlide;
+                    if (offset > total / 2) offset -= total;
+                    if (offset < -total / 2) offset += total;
+
+                    const abs = Math.abs(offset);
+                    const card = document.createElement('div');
+                    card.className = 'coverflow-card';
+
+                    const tx = offset * 210;
+                    const tz = -abs * 145;
+                    const ry = -offset * 26;
+                    const scale = abs === 0 ? 1 : Math.max(0.74, 1 - abs * 0.13);
+                    const opacity = abs > 2 ? 0 : (abs === 0 ? 1 : 0.72);
+
+                    card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+                    card.style.zIndex = String(20 - abs);
+                    card.style.opacity = String(opacity);
+                    card.style.filter = abs === 0 ? 'none' : 'brightness(0.7)';
+
+                    const cat = currentLang === 'my' ? item.catMy : item.catEn;
+                    const title = currentLang === 'my' ? item.titleMy : item.titleEn;
+
+                    card.innerHTML = `
+                        <img src="${item.src}" alt="${title}" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='${item.fallback}';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 inset-x-4 text-left">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#f4dce2] text-[#2b1122] text-[10px] font-bold mb-1.5">${cat}</span>
+                            <p class="font-mm-serif text-sm sm:text-base font-bold text-white">${title}</p>
+                        </div>
+                    `;
+
+                    card.addEventListener('click', () => {
+                        if (idx === activeSlide) {
+                            lightboxImg.onerror = function () {
+                                this.onerror = null;
+                                this.src = item.fallback;
+                            };
+                            lightboxImg.src = item.src;
+                            lightboxCaption.textContent = title;
+                            lightboxModal.classList.remove('hidden');
+                        } else {
+                            activeSlide = idx;
+                            renderCoverflow();
+                        }
+                    });
+
+                    cfStage.appendChild(card);
+                });
+            }
+
+            document.getElementById('cf-prev').addEventListener('click', () => {
+                activeSlide = (activeSlide - 1 + galleryItems.length) % galleryItems.length;
+                renderCoverflow();
+            });
+            document.getElementById('cf-next').addEventListener('click', () => {
+                activeSlide = (activeSlide + 1) % galleryItems.length;
+                renderCoverflow();
+            });
+
+            // Touch Swipe & Mouse Drag Support
+            let dragStartX = 0;
+            let isDragging = false;
+
+            cfStage.addEventListener('touchstart', (e) => {
+                dragStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            cfStage.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].screenX - dragStartX;
+                if (Math.abs(dx) > 40) {
+                    activeSlide = dx < 0
+                        ? (activeSlide + 1) % galleryItems.length
+                        : (activeSlide - 1 + galleryItems.length) % galleryItems.length;
+                    renderCoverflow();
+                }
+            }, { passive: true });
+
+            cfStage.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                dragStartX = e.clientX;
+            });
+            window.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const dx = e.clientX - dragStartX;
+                if (Math.abs(dx) > 45) {
+                    activeSlide = dx < 0
+                        ? (activeSlide + 1) % galleryItems.length
+                        : (activeSlide - 1 + galleryItems.length) % galleryItems.length;
+                    renderCoverflow();
+                }
+            });
+
+            document.getElementById('close-lightbox-btn').addEventListener('click', () => lightboxModal.classList.add('hidden'));
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
+            });
+
+            renderCoverflow();
+
+            /* -------------------------------------------------------
+             * 8. LIVE COUNTDOWN & .ICS CALENDAR DOWNLOAD
+             * ------------------------------------------------------- */
+            const weddingDate = new Date('2026-12-27T09:00:00+06:30').getTime();
+            const cdDays = document.getElementById('cd-days');
+            const cdHours = document.getElementById('cd-hours');
+            const cdMinutes = document.getElementById('cd-minutes');
+            const cdSeconds = document.getElementById('cd-seconds');
+
+            function tickCountdown() {
+                const diff = Math.max(0, weddingDate - Date.now());
+                const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                const h = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+                const m = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+                const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+                if (currentLang === 'my') {
+                    cdDays.textContent = toMyanmarDigits(d);
+                    cdHours.textContent = toMyanmarDigits(h);
+                    cdMinutes.textContent = toMyanmarDigits(m);
+                    cdSeconds.textContent = toMyanmarDigits(s);
+                } else {
+                    cdDays.textContent = d;
+                    cdHours.textContent = h;
+                    cdMinutes.textContent = m;
+                    cdSeconds.textContent = s;
+                }
+            }
+            tickCountdown();
+            setInterval(tickCountdown, 1000);
+
+            document.getElementById('add-calendar-btn').addEventListener('click', () => {
+                const ics = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//Myanmar Digital Wedding//EN',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20261227T023000Z',
+                    'DTEND:20261227T050000Z',
+                    'SUMMARY:မင်္ဂလာဧည့်ခံပွဲ - မောင်ကိုကိုဦး & မမာမာခင်',
+                    'LOCATION:Lotte Hotel Yangon - Crystal Ballroom',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'KoKoOo-MaMaKhin-Wedding.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('ပြက္ခဒိန်ဖိုင် (.ics) ကို ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ');
+            });
+
+            /* -------------------------------------------------------
+             * 9. RSVP & LIVE WISHBOOK
+             * ------------------------------------------------------- */
+            const wishes = [
+                {
+                    name: 'ကိုဇော်မင်းထွန်း နှင့် မအေးမြတ်',
+                    status: 'တက်ရောက်မည်',
+                    guests: '2',
+                    text: 'မင်္ဂလာမောင်နှံ နှစ်ဦးသား ရာသက်ပန် ပျော်ရွှင်ချမ်းမြေ့ပြီး သက်ဆုံးတိုင် လက်တွဲနိုင်ကြပါစေ။',
+                    time: 'လွန်ခဲ့သော ၂ နာရီ'
+                },
+                {
+                    name: 'ဒေါ်နုနုဝင်း',
+                    status: 'တက်ရောက်မည်',
+                    guests: '3',
+                    text: 'သားနဲ့သမီး မင်္ဂလာပွဲအတွက် အထူးဝမ်းသာဂုဏ်ယူပါတယ်။ ကျက်သရေမင်္ဂလာအပေါင်းနဲ့ ပြည့်စုံပါစေ။',
+                    time: 'လွန်ခဲ့သော ၅ နာရီ'
+                },
+                {
+                    name: 'မဆုမြတ်နိုး',
+                    status: 'မတက်ရောက်နိုင်ပါ',
+                    guests: '1',
+                    text: 'Happy Wedding ပါ သူငယ်ချင်းတို့! အဝေးကနေ အမြဲဆုတောင်းပေးနေပါတယ်နော်။',
+                    time: 'မနေ့က'
+                }
+            ];
+
+            const wishListEl = document.getElementById('wishbook-list');
+            const wishCountEl = document.getElementById('wish-count');
+
+            function escapeHTML(str) {
+                const d = document.createElement('div');
+                d.textContent = str;
+                return d.innerHTML;
+            }
+
+            function renderWishes() {
+                wishListEl.innerHTML = '';
+                wishes.forEach((w) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-2xl bg-[var(--bg-ivory)] border border-theme-gold/25';
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="font-bold text-xs sm:text-sm text-theme-plum">${escapeHTML(w.name)}</p>
+                            <span class="shrink-0 text-[10px] px-2.5 py-0.5 rounded-full bg-[var(--bg-blush)] text-theme-plum font-bold">
+                                ${escapeHTML(w.status)}
+                            </span>
+                        </div>
+                        <p class="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">${escapeHTML(w.text)}</p>
+                        <p class="text-[10px] text-slate-400 mt-1.5">${escapeHTML(w.time)}</p>
+                    `;
+                    wishListEl.appendChild(card);
+                });
+                wishCountEl.textContent = String(wishes.length);
+            }
+            renderWishes();
+
+            document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('rsvp-name').value.trim();
+                const status = document.querySelector('input[name="attendance"]:checked').value;
+                const guests = document.getElementById('rsvp-guests').value;
+                const text = document.getElementById('rsvp-wish').value.trim();
+                if (!name || !text) return;
+
+                wishes.unshift({ name, status, guests, text, time: 'ယခုလေးတင်' });
+                renderWishes();
+                document.getElementById('rsvp-wish').value = '';
+                showToast('🎉 တက်ရောက်မှုစာရင်းနှင့် ဆုတောင်းစာအတွက် ကျေးဇူးတင်ပါသည်');
+            });
+
+            /* -------------------------------------------------------
+             * 10. GIFT MODAL & CLIPBOARD COPY (execCommand safe)
+             * ------------------------------------------------------- */
+            const giftModal = document.getElementById('gift-modal');
+            document.getElementById('open-gift-btn').addEventListener('click', () => giftModal.classList.remove('hidden'));
+            document.getElementById('close-gift-btn').addEventListener('click', () => giftModal.classList.add('hidden'));
+            giftModal.addEventListener('click', (e) => {
+                if (e.target === giftModal) giftModal.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const num = btn.getAttribute('data-copy');
+                    const ta = document.createElement('textarea');
+                    ta.value = num;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(`ဖုန်းနံပါတ် ${num} ကို ကူးယူပြီးပါပြီ`);
+                    } catch (err) {
+                        showToast('နံပါတ်ကူးယူရာတွင် အဆင်မပြေပါ');
+                    }
+                    document.body.removeChild(ta);
+                });
+            });
+
+            /* -------------------------------------------------------
+             * 11. LIVE CUSTOMIZER STUDIO DRAWER
+             * ------------------------------------------------------- */
+            const drawer = document.getElementById('customizer-drawer');
+            const drawerBackdrop = document.getElementById('customizer-backdrop');
+
+            function openDrawer() {
+                drawer.classList.remove('closed');
+                drawerBackdrop.classList.remove('hidden');
+            }
+            function closeDrawer() {
+                drawer.classList.add('closed');
+                drawerBackdrop.classList.add('hidden');
+            }
+
+            document.getElementById('open-customizer-btn').addEventListener('click', openDrawer);
+            document.getElementById('close-customizer-btn').addEventListener('click', closeDrawer);
+            drawerBackdrop.addEventListener('click', closeDrawer);
+
+            // Replay Blush Pink Envelope
+            document.getElementById('replay-envelope-btn').addEventListener('click', () => {
+                closeDrawer();
+                isEnvelopeOpened = false;
+                envelopeWrapper.classList.remove('open');
+                envelopeOverlay.classList.remove('hidden');
+                void envelopeOverlay.offsetWidth;
+                envelopeOverlay.classList.remove('fade-out');
+                document.body.style.overflow = 'hidden';
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+
+            // 5 Theme Color Presets
+            const themes = {
+                plum: { dark: '#1f0c18', card: '#2b1122', ivory: '#faf5f0', blush: '#f9ecef', gold: '#d4af37', bright: '#e5c37e', text: '#2b1122' },
+                maroon: { dark: '#4a0b16', card: '#631120', ivory: '#fdf8f2', blush: '#faecee', gold: '#d4af37', bright: '#f3e5ab', text: '#3b0912' },
+                sage: { dark: '#18362a', card: '#224a3a', ivory: '#f6f8f5', blush: '#eef4ef', gold: '#c8a45d', bright: '#e5c37e', text: '#18362a' },
+                rose: { dark: '#4e2230', card: '#662e40', ivory: '#fcf6f4', blush: '#fae9ec', gold: '#d6a488', bright: '#f0cdb8', text: '#4e2230' },
+                navy: { dark: '#0d1b2a', card: '#1b263b', ivory: '#f4f6f9', blush: '#edf1f7', gold: '#94a3b8', bright: '#e2e8f0', text: '#0d1b2a' }
+            };
+
+            document.querySelectorAll('.theme-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const t = themes[btn.getAttribute('data-theme')];
+                    if (!t) return;
+                    const r = document.documentElement.style;
+                    r.setProperty('--bg-dark', t.dark);
+                    r.setProperty('--bg-dark-elevated', t.card);
+                    r.setProperty('--bg-ivory', t.ivory);
+                    r.setProperty('--bg-blush', t.blush);
+                    r.setProperty('--gold', t.gold);
+                    r.setProperty('--gold-bright', t.bright);
+                    r.setProperty('--text-plum', t.text);
+                    showToast('Theme အရောင် ပြောင်းလဲပြီးပါပြီ');
+                });
+            });
+
+            // Live Couple Name Updates
+            document.getElementById('edit-groom').addEventListener('input', (e) => {
+                const v = e.target.value || 'မောင်ကိုကိုဦး';
+                ['env-top-groom', 'env-card-groom', 'hero-groom-name', 'couple-groom-name', 'footer-groom'].forEach((id) => {
+                    document.getElementById(id).textContent = v;
+                });
+            });
+            document.getElementById('edit-bride').addEventListener('input', (e) => {
+                const v = e.target.value || 'မမာမာခင်';
+                ['env-top-bride', 'env-card-bride', 'hero-bride-name', 'couple-bride-name', 'footer-bride'].forEach((id) => {
+                    document.getElementById(id).textContent = v;
+                });
+            });
+
+            // Direct Local File Uploaders
+            document.getElementById('upload-hero-video').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                heroVideo.style.display = 'block';
+                heroVideoSource.src = url;
+                heroVideo.load();
+                heroVideo.play().catch(() => {});
+                showToast('Hero Motion ဗီဒီယိုအသစ် ထည့်သွင်းပြီးပါပြီ');
+            });
+
+            document.getElementById('upload-trad-img').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                document.getElementById('attire-trad-img').src = url;
+                galleryItems[0].src = url;
+                renderCoverflow();
+                showToast('မြန်မာ့ရိုးရာ ဝတ်စုံပုံ ပြောင်းလဲပြီးပါပြီ');
+            });
+
+            document.getElementById('upload-west-img').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                document.getElementById('attire-west-img').src = url;
+                galleryItems[1].src = url;
+                renderCoverflow();
+                showToast('အနောက်တိုင်း ဝတ်စုံပုံ ပြောင်းလဲပြီးပါပြီ');
+            });
+
+            document.getElementById('upload-gallery-imgs').addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                if (!files.length) return;
+                files.forEach((f) => {
+                    galleryItems.push({
+                        src: URL.createObjectURL(f),
+                        fallback: 'https://placehold.co/600x800/2b1122/e5c37e?text=Photo',
+                        catMy: 'အမှတ်တရ',
+                        catEn: 'Memories',
+                        titleMy: `မင်္ဂလာအမှတ်တရ (${galleryItems.length + 1})`,
+                        titleEn: `Wedding Moment #${galleryItems.length + 1}`
+                    });
+                });
+                activeSlide = galleryItems.length - 1;
+                renderCoverflow();
+                showToast(`3D Gallery ထဲသို့ ပုံ ${files.length} ပုံ ထပ်ထည့်ပြီးပါပြီ`);
+            });
+
+            /* -------------------------------------------------------
+             * 12. FLOATING PINK PETALS & GOLD DUST CANVAS
+             * ------------------------------------------------------- */
+            const canvas = document.getElementById('petals-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function initParticles() {
+                particles = [];
+                for (let i = 0; i < 28; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        size: Math.random() * 4.2 + 2.2,
+                        vx: (Math.random() - 0.5) * 0.65,
+                        vy: Math.random() * 0.7 + 0.3,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.03,
+                        isGold: i % 4 === 0,
+                        alpha: Math.random() * 0.5 + 0.3
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p) => {
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.angle) * 0.35;
+                    p.angle += p.spin;
+                    if (p.y > canvas.height + 15) {
+                        p.y = -15;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x > canvas.width + 15) p.x = -15;
+                    if (p.x < -15) p.x = canvas.width + 15;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.beginPath();
+                    if (p.isGold) {
+                        ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(229, 195, 126, ${p.alpha})`;
+                    } else {
+                        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(244, 200, 212, ${p.alpha})`;
+                    }
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initParticles();
+            });
+
+            window.onload = function () {
+                resizeCanvas();
+                initParticles();
+                animateParticles();
+            };
+        })();
+    </script>
+</body>
+</html>
